@@ -1,0 +1,9 @@
+server:
+  port: ${sp.affairs}
+  servlet:
+    # 设置应用上下文路径
+    context-path: /affairs
+spring:
+  application:
+    name: ${sn.affairs}
+  # 说明：tms-j6-ai 不在本次迁移范围，本模块不再保留 AI（DashScope / MCP）相关配置。

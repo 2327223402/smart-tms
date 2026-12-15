@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zeroone.star.affairs.vehicle.mapper.TVehicleMapper">
+
+    <select id="getDriverIdsByVehicleId" resultType="java.lang.Long">
+        select driver_id from t_driver_vehicle where vehicle_id = #{vehicleId}
+    </select>
+
+    <select id="getEnterPriseNameById" resultType="java.lang.String">
+        select enterprise_name from t_oa_enterprise where enterprise_id = #{enterpriseId}
+    </select>
+
+    <select id="getVehicleTypeNameByCode" resultType="java.lang.String">
+        select value_name from t_dict_value where value_code = #{vehicleTypeCode}
+    </select>
+
+    <select id="getDriverNamesByIds" resultType="java.lang.String">
+        select driver_name from t_driver where driver_id
+        <foreach collection="ids" item="id" open="in (" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="getBracketNoById" resultType="java.lang.String">
+        select bracket_no from t_bracket where bracket_id = #{bracketId}
+    </select>
+
+    <select id="getVehicleTypeByCode" resultType="com.zeroone.star.project.dto.j6.vehicle.VehicleTypeDTO">
+        select
+            dict_value_id, dict_key_id, value_code, value_name, sort, remark
+        from t_dict_value where value_code = #{vehicleTypeCode}
+    </select>
+
+    <select id="getDriverVehicleList" resultType="com.zeroone.star.project.vo.j6.vehicle.DriverVehicleVO">
+        select
+            d.driver_id driver_id, d.driver_name driver_name, d.telephone telephone, dv.vehicle_id vehicle_id
+        from t_driver_vehicle dv join t_driver d on d.driver_id = dv.driver_id
+        where dv.vehicle_id = #{vehicleId}
+    </select>
+
+    <select id="selectVehicleIdByVehicleNumber" resultType="java.lang.Long">
+        SELECT vehicle_id
+        FROM t_vehicle
+        WHERE deleted_flag = 0
+          AND vehicle_number = #{vehicleNumber}
+        <if test="excludeVehicleId != null">
+            AND vehicle_id != #{excludeVehicleId}
+        </if>
+        LIMIT 1
+    </select>
+
+    <select id="selectVehicleIdById" resultType="java.lang.Long">
+        SELECT vehicle_id
+        FROM t_vehicle
+        WHERE vehicle_id = #{vehicleId}
+          AND deleted_flag = 0
+    </select>
+
+    <select id="selectVehicleSummaryById" resultType="com.zeroone.star.affairs.vehicle.entity.TVehicle">
+        SELECT vehicle_id,
+               vehicle_number,
+               audit_status,
+               disabled_flag,
+               vehicle_type,
+               business_mode,
+               bracket_id,
+               manager_id,
+               road_transport_certificate_number,
+               road_transport_certificate_expire_date,
+               vehicle_audit_expire_date,
+               rely_enterprise_expire_date,
+               owner_type,
+               remark,
+               create_time
+        FROM t_vehicle
+        WHERE vehicle_id = #{vehicleId}
+          AND deleted_flag = 0
+    </select>
+
+</mapper>

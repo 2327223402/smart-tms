@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.zeroone.star</groupId>
+        <artifactId>zero-one-cloud-build</artifactId>
+        <version>2.0.0-SNAPSHOT</version>
+        <relativePath/>
+    </parent>
+    <artifactId>tms-java</artifactId>
+    <version>${revision}</version>
+    <packaging>pom</packaging>
+    <licenses>
+        <license>
+            <name>The Apache Software License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+        </license>
+    </licenses>
+    <developers>
+        <developer>
+            <name>awei</name>
+            <organization>Zero One Star</organization>
+        </developer>
+    </developers>
+    <repositories>
+        <repository>
+            <id>aliyun</id>
+            <url>https://maven.aliyun.com/repository/public</url>
+        </repository>
+    </repositories>
+    <modules>
+        <module>tms-common</module>
+        <module>tms-domain</module>
+        <module>tms-apis</module>
+        <module>tms-oauth2</module>
+        <module>tms-gateway</module>
+        <module>tms-login</module>
+        <module>tms-mcp-gateway</module>
+        <!-- 业务代码已迁入 tms-j6-affairs，来源模块见文末 j6-source-modules profile -->
+        <module>tms-j6-affairs</module>
+    </modules>
+    <properties>
+        <!-- 项目版本号 -->
+        <revision>1.0.0-SNAPSHOT</revision>
+    </properties>
+    <dependencyManagement>
+        <dependencies>
+            <!-- 系统内容公用模块定义 -->
+            <dependency>
+                <groupId>com.zeroone.star</groupId>
+                <artifactId>tms-apis</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zeroone.star</groupId>
+                <artifactId>tms-common</artifactId>
+                <version>${revision}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zeroone.star</groupId>
+                <artifactId>tms-domain</artifactId>
+                <version>${revision}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <profiles>
+        <!--
+            迁移来源模块：代码已迁入 tms-j6-affairs，这些目录仍保留在仓库中，
+            供组员继续维护与测试，因此默认不参与聚合构建（避免与本模块重复打包，
+            同时也因为它们自身尚未全部编译通过）。
+
+            需要单独构建某个来源模块时，显式激活该 profile，例如：
+                mvn -P j6-source-modules -pl tms-j6-team -am test
+        -->
+        <profile>
+            <id>j6-source-modules</id>
+            <modules>
+                <module>tms-j6-driver</module>
+                <module>tms-j6-vehicle</module>
+                <module>tms-j6-team</module>
+                <module>tms-j6-trailer</module>
+                <module>tms-j6-ai</module>
+                <module>tms-affairs</module>
+            </modules>
+        </profile>
+    </profiles>
+</project>

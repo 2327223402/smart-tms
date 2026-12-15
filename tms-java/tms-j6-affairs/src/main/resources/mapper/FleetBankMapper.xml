@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--/**
+ * <p>
+ * 实现FleetBankMapper自定义方法的sql语句
+ * </p>
+ * @author 椰鱼粥
+ * @version 1.0.0
+ */-->
+<mapper namespace="com.zeroone.star.affairs.team.mapper.FleetBankMapper">
+
+    <!--
+        查询指定企业下指定车队的未删除银行卡
+        t_fleet_bank 没有 enterprise_id
+        因此必须通过 INNER JOIN t_fleet 做隔离
+    -->
+    <select id="selectByFleetIdAndEnterprise"
+            resultType="com.zeroone.star.affairs.team.entity.FleetBank">
+        SELECT b.bank_id,
+        b.fleet_id,
+        b.bank_type,
+        b.bank_name,
+        b.bank_branch_name,
+        b.account_name,
+        b.bank_account,
+        b.attachment,
+        b.default_flag,
+        b.deleted_flag,
+        b.update_time,
+        b.create_time
+        FROM t_fleet_bank b
+        INNER JOIN t_fleet f ON f.fleet_id = b.fleet_id
+        WHERE b.fleet_id = #{fleetId}
+        AND b.deleted_flag = 0
+        AND f.enterprise_id = #{enterpriseId}
+        AND f.deleted_flag = 0
+        ORDER BY b.default_flag DESC, b.create_time ASC
+    </select>
+
+    <!--
+        批量新增银行卡
+        bankId、createTime、updateTime 由 Service 设置
+    -->
+    <insert id="insertBatch">
+        INSERT INTO t_fleet_bank (
+        bank_id,
+        fleet_id,
+        bank_type,
+        bank_name,
+        bank_branch_name,
+        account_name,
+        bank_account,
+        attachment,
+        default_flag,
+        deleted_flag,
+        update_time,
+        create_time
+        )
+        VALUES
+        <foreach collection="banks" item="bank" separator=",">
+            (
+            #{bank.bankId},
+            #{bank.fleetId},
+            #{bank.bankType},
+            #{bank.bankName},
+            #{bank.bankBranchName},
+            #{bank.accountName},
+            #{bank.bankAccount},
+            #{bank.attachment,jdbcType=VARCHAR},
+            #{bank.defaultFlag},
+            #{bank.deletedFlag},
+            #{bank.updateTime},
+            #{bank.createTime}
+            )
+        </foreach>
+    </insert>
+
+    <!--
+        修改银行卡
+        通过 bank_id + fleet_id + deleted_flag = 0 精准定位
+    -->
+    <update id="updateBankInfo">
+        UPDATE t_fleet_bank
+        SET bank_type = #{bank.bankType},
+        bank_name = #{bank.bankName},
+        bank_branch_name = #{bank.bankBranchName},
+        account_name = #{bank.accountName},
+        bank_account = #{bank.bankAccount},
+        attachment = #{bank.attachment,jdbcType=VARCHAR},
+        default_flag = #{bank.defaultFlag},
+        update_time = #{bank.updateTime}
+        WHERE bank_id = #{bank.bankId}
+        AND fleet_id = #{bank.fleetId}
+        AND deleted_flag = 0
+    </update>
+
+    <!--
+        批量软删除银行卡 返回值是实际更新的行数
+        1.Service 必须先判断 bankIds 非空
+        2.deleted_flag = 0：未删除
+        3.deleted_flag = 1：已删除
+    -->
+    <update id="softDeleteByIds">
+        UPDATE t_fleet_bank
+        SET deleted_flag = 1,
+        update_time = #{updateTime}
+        WHERE fleet_id = #{fleetId}
+        AND deleted_flag = 0
+        AND bank_id IN
+        <foreach collection="bankIds" item="bankId"
+                 open="(" separator="," close=")">
+            #{bankId}
+        </foreach>
+    </update>
+
+</mapper>

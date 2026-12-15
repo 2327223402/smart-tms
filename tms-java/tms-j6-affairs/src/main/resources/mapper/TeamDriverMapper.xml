@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zeroone.star.affairs.team.mapper.TeamDriverMapper">
+
+    <!-- 车队司机列表结果映射：关联主键 + 司机表字段 -->
+    <resultMap id="TeamDriverResultMap" type="com.zeroone.star.project.vo.j6.team.TeamDriverVO">
+        <id column="fleet_item_id" property="fleetItemId"/>
+        <result column="driver_id" property="driverId"/>
+        <result column="enterprise_id" property="enterpriseId"/>
+        <result column="driver_name" property="driverName"/>
+        <result column="telephone" property="telephone"/>
+        <result column="business_mode" property="businessMode"/>
+        <result column="shorthand_code" property="shorthandCode"/>
+        <result column="driving_license" property="drivingLicense"/>
+        <result column="gender" property="gender"/>
+        <result column="status" property="status"/>
+        <result column="audit_status" property="auditStatus"/>
+        <result column="deleted_flag" property="deletedFlag"/>
+        <result column="create_user_id" property="createUserId"/>
+        <result column="create_user_name" property="createUserName"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <!-- 分页查询车队司机列表 -->
+    <select id="queryDriverByPage" resultMap="TeamDriverResultMap">
+        SELECT fi.fleet_item_id,
+               d.driver_id,
+               d.enterprise_id,
+               d.driver_name,
+               d.telephone,
+               d.business_mode,
+               d.shorthand_code,
+               d.driving_license,
+               d.gender,
+               d.status,
+               d.audit_status,
+               d.deleted_flag,
+               d.create_user_id,
+               d.create_user_name,
+               d.create_time
+        FROM t_fleet_item fi
+                 LEFT JOIN t_driver d ON fi.item_id = d.driver_id
+        WHERE fi.fleet_id = #{query.fleetId}
+          AND fi.item_type = 1
+          AND d.deleted_flag = 0
+        <if test="query.keyWords != null and query.keyWords != ''">
+          AND (
+                INSTR(d.driver_name, #{query.keyWords}) &gt; 0
+                OR INSTR(d.telephone, #{query.keyWords}) &gt; 0
+                OR INSTR(fi.create_user_name, #{query.keyWords}) &gt; 0
+              )
+        </if>
+        ORDER BY fi.create_time DESC
+    </select>
+
+    <!-- 查询指定车队已关联的司机ID列表 -->
+    <select id="selectDriverIdsByFleet" resultType="java.lang.Long">
+        SELECT item_id
+        FROM t_fleet_item
+        WHERE fleet_id = #{fleetId}
+          AND item_type = 1
+    </select>
+
+    <!-- 查询指定车队、指定司机的关联记录数量 -->
+    <select id="countByFleetAndDriver" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        FROM t_fleet_item
+        WHERE fleet_id = #{fleetId}
+          AND item_id = #{driverId}
+          AND item_type = 1
+    </select>
+
+    <!-- 统计有效（未删除且审核通过）司机数量 -->
+    <select id="countValidDrivers" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        FROM t_driver
+        WHERE deleted_flag = 0
+          AND audit_status = 2
+          AND driver_id IN
+        <foreach collection="driverIds" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+</mapper>

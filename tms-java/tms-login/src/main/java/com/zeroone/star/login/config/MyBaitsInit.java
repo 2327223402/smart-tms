@@ -1,0 +1,18 @@
+package com.zeroone.star.login.config;
+
+import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+
+/**
+ * <p>
+ * 描述：初始化mybatis
+ * </p>
+ * @author 阿伟学长
+ * @version 1.0.0
+ */
+@Configuration
+@ComponentScan("com.zeroone.star.project.config.mybatis")
+@MapperScan("com.zeroone.star.login.mapper")
+public class MyBaitsInit {
+}

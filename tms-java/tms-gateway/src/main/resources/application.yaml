@@ -1,0 +1,121 @@
+server:
+  port: ${sp.gateway}
+spring:
+  application:
+    name: ${sn.gateway}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # 公钥文件配置
+          public-key-location: classpath:public.pem
+  cloud:
+    gateway:
+      server:
+        webflux:
+#          # 动态创建路由的功能
+#          # 路由规则是以微服务名称为前缀（如：/微服务名/真实路径），转发的的过程中会去掉前缀
+#          # 注意自动路由优先级比较高，所以如果发现手动路由配置不生效，
+#          # 通过指定一个较小的order值来保证手动路由生效。
+#          # 一般情况下我们使用手动创建路由，这里只是给大家说明一下有这个功能，因为自己的服务模块可能会有特殊需求。
+#          discovery:
+#            locator:
+#              enabled: true
+#              lower-case-service-id: true
+          # 下面是手动创建路由路径配置
+          # 提示：
+          # predicates中如果要匹配多个地址前缀，每个前缀用,分割，如：- Path=/auth/**,/oauth/**
+          # filters中StripPrefix=1表示去掉Path中的第一个前缀
+          routes:
+            - id: oauth2-auth-route
+              uri: lb://${sn.auth}
+              predicates:
+                - Path=/auth/**
+              filters:
+                - StripPrefix=1
+            - id: login-route
+              uri: lb://${sn.login}
+              predicates:
+                - Path=/login/**
+            # 业务接口统一由 tms-j6-affairs 承接（服务上下文路径为 /affairs，
+            # 各业务前缀在网关侧重写，对外地址与合并前保持一致）
+            - id: team-route
+              uri: lb://${sn.affairs}
+              predicates:
+                - Path=/team/**
+              filters:
+                - RewritePath=/team/(?<segment>.*), /affairs/team/$\{segment}
+            - id: driver-route
+              uri: lb://${sn.affairs}
+              predicates:
+                - Path=/driver/**
+              filters:
+                - RewritePath=/driver/(?<segment>.*), /affairs/driver/$\{segment}
+            - id: vehicle-route
+              uri: lb://${sn.affairs}
+              predicates:
+                - Path=/vehicle/**
+              filters:
+                - RewritePath=/vehicle/(?<segment>.*), /affairs/vehicle/$\{segment}
+            - id: trailer-route
+              uri: lb://${sn.affairs}
+              predicates:
+                - Path=/trailer/**
+              filters:
+                - RewritePath=/trailer/(?<segment>.*), /affairs/trailer/$\{segment}
+            # 合并前挂车操作类接口为 /bracket/action/**，由本路由兼容旧地址
+            - id: bracket-action-route
+              uri: lb://${sn.affairs}
+              predicates:
+                - Path=/bracket/action/**
+              filters:
+                - RewritePath=/bracket/action/(?<segment>.*), /affairs/trailer/$\{segment}
+            - id: bracket-route
+              uri: lb://${sn.affairs}
+              predicates:
+                - Path=/bracket/**
+              filters:
+                - RewritePath=/bracket/(?<segment>.*), /affairs/trailer/$\{segment}
+            # 说明：AI 服务（tms-j6-ai）未参与本次合并，仍独立部署，故此处不再设置 /ai/** 路由
+
+zo:
+  cloud:
+    starter:
+      gateway:
+        # 配置是否开启鉴权
+        open-authorization: true
+        # 配置JWT存储权限属性
+        authority-claim-name: roles
+        # 配置白名单路径
+        white-paths:
+          - "/actuator/**"
+          - "/captcha/**"
+          - "/auth/oauth2/token"
+          - "/login/auth-login"
+          - "/login/refresh-token"
+          - "/doc.html"
+          - "/v3/api-docs/**"
+          - "/*/v3/api-docs"
+          - "/webjars/**"
+        # 配置内部路径(需要用到凭证但不需要权限验证的请求)
+        inner-paths:
+          - "/login/current-user"
+          - "/login/get-menus"
+          - "/login/logout"
+          - "/login/refresh-perms"
+          - "/chat/**"
+
+knife4j:
+  gateway:
+    # 开启gateway聚合组件
+    enabled: true
+    # 指定服务发现的模式聚合微服务文档，并且是默认`default`分组
+    strategy: discover
+    discover:
+      enabled: true
+      # 指定版本号(Swagger2|OpenAPI3)
+      version: openapi3
+      # 需要排除的微服务
+      excluded-services:
+        - ${sn.gateway}
+        - ${sn.auth}

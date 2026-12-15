@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--/**
+ * <p>
+ * 实现FleetMapper自定义方法的sql语句
+ * </p>
+ * @author 椰鱼粥
+ * @version 1.0.0
+ */-->
+<mapper namespace="com.zeroone.star.affairs.team.mapper.FleetMapper">
+
+    <!--
+        查询并锁定当前企业下的车队
+    -->
+    <select id="selectByIdAndEnterpriseForUpdate"
+            resultType="com.zeroone.star.affairs.team.entity.Fleet">
+        SELECT fleet_id,
+        enterprise_id,
+        shorthand_code,
+        fleet_name,
+        captain_name,
+        captain_phone,
+        captain_id_card,
+        captain_id_card_front_pic,
+        captain_id_card_back_pic,
+        province,
+        province_name,
+        city,
+        city_name,
+        district,
+        district_name,
+        manager_id,
+        remark,
+        audit_status,
+        audit_remark,
+        deleted_flag,
+        create_user_id,
+        create_user_name,
+        update_user_id,
+        update_user_name,
+        update_time,
+        create_time
+        FROM t_fleet
+        WHERE fleet_id = #{fleetId}
+        AND enterprise_id = #{enterpriseId}
+        AND deleted_flag = 0
+        FOR UPDATE
+    </select>
+
+    <!--
+        车队名称查重
+        修改时 excludeFleetId 排除自身，新增时为 null
+    -->
+    <select id="countByFleetName" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        FROM t_fleet
+        WHERE enterprise_id = #{enterpriseId}
+        AND deleted_flag = 0
+        AND fleet_name = #{fleetName}
+        <if test="excludeFleetId != null">
+            AND fleet_id &lt;&gt; #{excludeFleetId}
+        </if>
+    </select>
+
+    <!--
+        速记码查重
+        修改时 excludeFleetId 排除自身，新增时为 null
+    -->
+    <select id="countByShorthandCode" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        FROM t_fleet
+        WHERE enterprise_id = #{enterpriseId}
+        AND deleted_flag = 0
+        AND shorthand_code = #{shorthandCode}
+        <if test="excludeFleetId != null">
+            AND fleet_id &lt;&gt; #{excludeFleetId}
+        </if>
+    </select>
+
+    <!--
+        校验负责人是否为当前企业有效员工
+        manager_id 逻辑关联 t_employee.employee_id
+    -->
+    <select id="countValidEmployee" resultType="java.lang.Long">
+        SELECT COUNT(1)
+        FROM t_employee
+        WHERE employee_id = #{employeeId}
+        AND enterprise_id = #{enterpriseId}
+        AND disabled_flag = 0
+        AND leave_flag = 0
+        AND deleted_flag = 0
+    </select>
+
+    <!--
+        动态更新车队
+
+        说明：
+        1. 使用 @Param("fleet")，因此字段写 #{fleet.xxx}
+        2. 未传字段不进入 SET，避免覆盖为 NULL
+        3. 审核状态、审核备注、更新人、更新时间每次修改都显式更新
+        4. 所有更新都带 enterprise_id 和 deleted_flag = 0
+    -->
+    <update id="updateFleetInfo">
+        UPDATE t_fleet
+        <set>
+            <if test="fleet.shorthandCode != null">
+                shorthand_code = #{fleet.shorthandCode},
+            </if>
+            <if test="fleet.fleetName != null">
+                fleet_name = #{fleet.fleetName},
+            </if>
+            <if test="fleet.captainName != null">
+                captain_name = #{fleet.captainName,jdbcType=VARCHAR},
+            </if>
+            <if test="fleet.captainPhone != null">
+                captain_phone = #{fleet.captainPhone,jdbcType=VARCHAR},
+            </if>
+            <if test="fleet.captainIdCard != null">
+                captain_id_card = #{fleet.captainIdCard,jdbcType=VARCHAR},
+            </if>
+            <if test="fleet.captainIdCardFrontPic != null">
+                captain_id_card_front_pic = #{fleet.captainIdCardFrontPic,jdbcType=VARCHAR},
+            </if>
+            <if test="fleet.captainIdCardBackPic != null">
+                captain_id_card_back_pic = #{fleet.captainIdCardBackPic,jdbcType=VARCHAR},
+            </if>
+            <if test="fleet.province != null">
+                province = #{fleet.province,jdbcType=VARCHAR},
+            </if>
+            <if test="fleet.provinceName != null">
+                province_name = #{fleet.provinceName,jdbcType=VARCHAR},
+            </if>
+            <if test="fleet.city != null">
+                city = #{fleet.city,jdbcType=VARCHAR},
+            </if>
+            <if test="fleet.cityName != null">
+                city_name = #{fleet.cityName,jdbcType=VARCHAR},
+            </if>
+            <if test="fleet.district != null">
+                district = #{fleet.district,jdbcType=VARCHAR},
+            </if>
+            <if test="fleet.districtName != null">
+                district_name = #{fleet.districtName,jdbcType=VARCHAR},
+            </if>
+            <if test="fleet.managerId != null">
+                manager_id = #{fleet.managerId,jdbcType=BIGINT},
+            </if>
+            <if test="fleet.remark != null">
+                remark = #{fleet.remark,jdbcType=VARCHAR},
+            </if>
+
+            audit_status = #{fleet.auditStatus},
+            audit_remark = #{fleet.auditRemark,jdbcType=VARCHAR},
+            update_user_id = #{fleet.updateUserId,jdbcType=BIGINT},
+            update_user_name = #{fleet.updateUserName,jdbcType=VARCHAR},
+            update_time = #{fleet.updateTime}
+        </set>
+        WHERE fleet_id = #{fleet.fleetId}
+        AND enterprise_id = #{fleet.enterpriseId}
+        AND deleted_flag = 0
+    </update>
+
+    <!--
+        批量审核
+        fleetIds 不允许为空，Service 会提前返回 0
+        原状态通过 pendingAuditStatus 参数传入，避免硬编码魔法值
+    -->
+    <update id="auditPendingFleets">
+        UPDATE t_fleet
+        SET audit_status = #{targetAuditStatus},
+        audit_remark = #{auditRemark,jdbcType=VARCHAR},
+        update_user_id = #{updateUserId,jdbcType=BIGINT},
+        update_user_name = #{updateUserName,jdbcType=VARCHAR},
+        update_time = #{updateTime}
+        WHERE enterprise_id = #{enterpriseId}
+        AND deleted_flag = 0
+        AND audit_status = #{pendingAuditStatus}
+        AND fleet_id IN
+        <foreach collection="fleetIds" item="fleetId"
+                 open="(" separator="," close=")">
+            #{fleetId}
+        </foreach>
+    </update>
+
+</mapper>
