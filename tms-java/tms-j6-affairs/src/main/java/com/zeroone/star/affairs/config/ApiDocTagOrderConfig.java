@@ -22,7 +22,10 @@ import java.util.List;
  * <p>
  * 该配置只影响文档展示，不改变任何接口行为，且仅在 affairs 服务内生效。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
+ * @author 01star
  * @version 1.0.0
  */
 @Configuration

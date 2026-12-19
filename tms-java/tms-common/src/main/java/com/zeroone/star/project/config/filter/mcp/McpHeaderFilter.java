@@ -13,6 +13,9 @@ import java.io.IOException;
  * 描述：MCP 请求头过滤器，从入站 HTTP 请求中提取 Authorization 头，
  * 存入 RequestHeaderContext，供后续 MCP 工具调用时透传到下游服务
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
+ * @author 01star
  * @version 1.0.0
  */
 @Component

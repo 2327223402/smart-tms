@@ -11,6 +11,8 @@ import java.util.List;
  * <p>
  * 描述：司机列表行/详情数据对象，列表列与参考系统司机管理表格一致，详情含完整档案字段
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author Serendipity
  * @version 1.0.0

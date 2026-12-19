@@ -29,6 +29,8 @@ import org.springframework.web.server.ResponseStatusException;
  * <p>
  * 迁移说明：由 team 服务迁入，路径 /team/fleet/manager 与错误状态行为保持一致。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author nono
  * @version 1.0.0

@@ -1,4 +1,5 @@
 FROM amazoncorretto:17
+MAINTAINER 01star
 ADD target/tms-oauth2-1.0.0-SNAPSHOT.jar app.jar
 ENV JAVA_OPTS="-Xms256m -Xmx256m"
 ENV SPRING_ARGS=""

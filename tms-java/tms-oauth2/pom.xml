@@ -92,6 +92,7 @@
                     <images>
                         <image>
                             <!-- Docker 镜像名称定义 -->
+                            <name>01star/${project.artifactId}:${project.version}</name>
                             <!-- 指定Dockerfile所在目录 -->
                             <build>
                                 <contextDir>${project.basedir}</contextDir>

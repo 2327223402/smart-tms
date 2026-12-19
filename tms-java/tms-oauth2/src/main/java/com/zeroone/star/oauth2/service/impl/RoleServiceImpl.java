@@ -1,5 +1,6 @@
 package com.zeroone.star.oauth2.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.oauth2.entity.Role;
 import com.zeroone.star.oauth2.mapper.RoleMapper;
@@ -18,7 +19,14 @@ import java.util.List;
 public class RoleServiceImpl extends ServiceImpl<RoleMapper, Role> implements IRoleService {
 
     @Override
-    public List<Role> listRoleByUserId(int userId) {
+    public List<Role> listRoleByUserId(Long userId) {
         return baseMapper.selectByUserId(userId);
+    }
+
+    @Override
+    public List<Role> listByEnterpriseId(Long enterpriseId) {
+        return list(new LambdaQueryWrapper<Role>()
+                .eq(Role::getEnterpriseId, enterpriseId)
+                .orderByAsc(Role::getId));
     }
 }

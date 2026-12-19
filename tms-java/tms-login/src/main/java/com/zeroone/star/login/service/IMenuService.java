@@ -14,9 +14,10 @@ import java.util.List;
  */
 public interface IMenuService extends IService<Menu> {
     /**
-     * 通过角色名称获取，菜单资源
-     * @param roleNames 角色名称
+     * 通过角色编码获取菜单资源
+     * @param roleCodes 角色编码列表
+     * @param enterpriseId 企业编号
      * @return 返回菜单列表
      */
-    List<MenuTreeVO> listMenuByRoleName(List<String> roleNames);
+    List<MenuTreeVO> listMenuByRoleCodes(List<String> roleCodes, Long enterpriseId);
 }

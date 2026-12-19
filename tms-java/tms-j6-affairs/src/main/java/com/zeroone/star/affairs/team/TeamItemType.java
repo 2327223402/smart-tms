@@ -8,6 +8,8 @@ package com.zeroone.star.affairs.team;
  * 对应数据库表 {@code t_fleet_item} 的 {@code item_type} 字段，
  * 用于区分车队关联的是司机还是车辆。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 响宾
  * @version 1.0.0

@@ -14,6 +14,8 @@ import java.time.LocalDateTime;
  * <p>
  * 车辆企业关联表 DO，对应数据表 t_vehicle_enterprise
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author Guuuy / 会走位的土豆雷 / 灵懈
  * @version 1.0.0
  */

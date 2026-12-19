@@ -1,18 +1,17 @@
 server:
-  port: ${sp.ai}
+  port: ${sp.ai:10500}
   servlet:
     # 设置应用上下文路径
     context-path: /ai
 spring:
   application:
-    name: ${sn.ai}
+    name: ${sn.ai:AI}
   ai:
     # 配置DashScope模型
     dashscope:
-      # 模型的apikey
-      # 可以在系统环境变量中添加此变量
-      # 也可以配置到nacos配置中心
-      api-key: ${AI_DASHSCOPE_API_KEY}
+      # 模型的apikey（优先读取 AI_DASHSCOPE_API_KEY，未配置时回退到系统环境变量 DASHSCOPE_API_KEY）
+      # 密钥只通过环境变量注入，不写入仓库
+      api-key: ${AI_DASHSCOPE_API_KEY:${DASHSCOPE_API_KEY:}}
       chat:
         options:
           # 模型类型，如：qwen-max、qwen-turbo、qwen-plus
@@ -52,3 +51,31 @@ spring:
                   server-addr: ${spring.cloud.nacos.server-addr}
                   username: ${spring.cloud.nacos.username}
                   password: ${spring.cloud.nacos.password}
+
+# ==================== RAG 知识库问答 + 单据 OCR 识别 ====================
+tms:
+  ai:
+    # DashScope 原生接口配置（RAG 向量化 / 问答生成 / 多模态 OCR）
+    dashscope:
+      base-url: https://dashscope.aliyuncs.com
+      api-key: ${AI_DASHSCOPE_API_KEY:${DASHSCOPE_API_KEY:}}
+      embedding-model: text-embedding-v4
+      embedding-dimension: 1024
+      chat-model: qwen-plus
+      ocr-model: qwen-vl-ocr
+    # DashVector 向量数据库配置（通过环境变量注入，不写入仓库）
+    dashvector:
+      endpoint: ${DASHVECTOR_ENDPOINT:}
+      api-key: ${DASHVECTOR_API_KEY:}
+      collection: tms_knowledge
+    # RAG 检索参数
+    rag:
+      knowledge-location: classpath:knowledge/
+      chunk-size: 500
+      chunk-overlap: 80
+      top-k: 4
+      min-score: 0.0
+    # 单据识别参数
+    doc:
+      upload-dir: ./uploads/ai-doc
+      confidence-threshold: 0.85

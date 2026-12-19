@@ -5,6 +5,9 @@ package com.zeroone.star.project.config.filter.mcp;
  * 描述：请求头上下文，使用 ThreadLocal 存储当前请求的 Authorization 信息，
  * 供 MCP 客户端在调用下游 MCP Server 时透传请求头
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
+ * @author 01star
  * @version 1.0.0
  */
 public class RequestHeaderContext {

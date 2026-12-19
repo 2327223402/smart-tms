@@ -17,5 +17,12 @@ public interface IRoleService extends IService<Role> {
      * @param userId 用户编号
      * @return 角色列表
      */
-    List<Role> listRoleByUserId(int userId);
+    List<Role> listRoleByUserId(Long userId);
+
+    /**
+     * 获取指定企业下的全部角色
+     * @param enterpriseId 企业编号
+     * @return 角色列表
+     */
+    List<Role> listByEnterpriseId(Long enterpriseId);
 }

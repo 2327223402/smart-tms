@@ -37,6 +37,8 @@ import java.util.List;
  * {@link ITrailerService} 实现：本控制器保留原有「表单参数」形式的路由不变，
  * 内部转换为 DTO 后调用服务层，避免同一业务存在两份实现。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 哦
  * @version 1.0.0

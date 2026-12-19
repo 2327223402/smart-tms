@@ -15,6 +15,8 @@ import java.time.LocalDateTime;
  * <p>
  * 托架（挂车）表 DO，对应数据表 t_bracket
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author 岛
  * @version 1.0.0
  */

@@ -37,8 +37,10 @@
         <module>tms-gateway</module>
         <module>tms-login</module>
         <module>tms-mcp-gateway</module>
-        <!-- 业务代码已迁入 tms-j6-affairs，来源模块见文末 j6-source-modules profile -->
+        <!-- 业务代码已迁入 tms-j6-affairs -->
         <module>tms-j6-affairs</module>
+        <!-- AI 服务模块（RAG 知识库问答 + 单据 OCR 识别 + 多智能体） -->
+        <module>tms-j6-ai</module>
     </modules>
     <properties>
         <!-- 项目版本号 -->
@@ -65,25 +67,8 @@
         </dependencies>
     </dependencyManagement>
 
-    <profiles>
-        <!--
-            迁移来源模块：代码已迁入 tms-j6-affairs，这些目录仍保留在仓库中，
-            供组员继续维护与测试，因此默认不参与聚合构建（避免与本模块重复打包，
-            同时也因为它们自身尚未全部编译通过）。
-
-            需要单独构建某个来源模块时，显式激活该 profile，例如：
-                mvn -P j6-source-modules -pl tms-j6-team -am test
-        -->
-        <profile>
-            <id>j6-source-modules</id>
-            <modules>
-                <module>tms-j6-driver</module>
-                <module>tms-j6-vehicle</module>
-                <module>tms-j6-team</module>
-                <module>tms-j6-trailer</module>
-                <module>tms-j6-ai</module>
-                <module>tms-affairs</module>
-            </modules>
-        </profile>
-    </profiles>
+    <!--
+        原 j6-source-modules profile 已移除：tms-j6-driver / tms-j6-vehicle / tms-j6-team / tms-j6-trailer / tms-affairs
+        目录已不存在（业务代码统一迁入 tms-j6-affairs），tms-j6-ai 已纳入默认聚合构建。
+    -->
 </project>

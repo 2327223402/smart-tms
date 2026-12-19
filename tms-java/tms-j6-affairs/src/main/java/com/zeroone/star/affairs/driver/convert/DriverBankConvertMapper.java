@@ -16,6 +16,8 @@ import java.util.List;
  * 迁移说明：由 tms-j6-driver 的 {@code MsDriverBankMapper} 迁入，按模块约定放入
  * convert 包并规范命名，转换规则保持不变。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 穗韬
  * @version 1.0.0

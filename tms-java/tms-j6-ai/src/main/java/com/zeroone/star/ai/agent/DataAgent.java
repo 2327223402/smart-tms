@@ -20,6 +20,8 @@ import java.util.stream.Collectors;
  * 描述：数据管理智能体，挂载 MCP 网关聚合下来的全部工具，
  * 通过 ReAct 推理编排工具调用来管理系统示例数据
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 等待幸福
  * @version 1.0.0

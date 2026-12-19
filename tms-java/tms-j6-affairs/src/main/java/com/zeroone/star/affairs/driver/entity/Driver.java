@@ -14,6 +14,8 @@ import java.time.LocalDateTime;
  * <p>
  * 司机表 DO，对应数据表 t_driver
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author 千红月 / Serendipity / 糠糠 / 小锐姨
  * @version 1.0.0
  */

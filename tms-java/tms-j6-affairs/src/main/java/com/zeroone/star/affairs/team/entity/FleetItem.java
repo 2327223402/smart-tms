@@ -15,6 +15,8 @@ import java.time.LocalDateTime;
  * 车队-司机车辆关联表 DO，对应数据表 t_fleet_item
  * </p>
  * <p>说明：通过 item_type 区分关联类型，1 表示司机，2 表示车辆；item_id 关联对应主表主键。</p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author 😎😂 / 等待幸福
  * @version 1.0.0
  */

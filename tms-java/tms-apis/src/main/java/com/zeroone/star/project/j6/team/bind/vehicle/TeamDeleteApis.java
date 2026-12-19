@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RequestBody;
  * 该接口独立于车队新增、修改和审核接口，专门负责批量删除车队。
  * 删除操作会同时清理车队的车辆和司机关联关系。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 响宾
  * @version 1.0.0

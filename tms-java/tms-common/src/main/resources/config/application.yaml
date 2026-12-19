@@ -2,6 +2,7 @@
 application:
   title: tms
   version: 1.0.0-SNAPSHOT
+  company: 01星球
 
 spring:
   # 全局jackson配置

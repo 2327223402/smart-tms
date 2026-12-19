@@ -34,6 +34,8 @@ import java.util.List;
  * <p>
  * 描述：车辆审核、启停、负责人与经营方式维护接口
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 灵檬
  * @version 1.0.0

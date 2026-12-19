@@ -24,6 +24,8 @@ import org.springframework.web.server.ResponseStatusException;
  * 迁移说明：由 team 服务迁入，作用范围改为 affairs 模块内的车队控制器，
  * 响应包装与错误码保持不变。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author nono
  * @version 1.0.0

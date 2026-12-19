@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
  * <p>
  * 描述：资源缓存操作接口
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author 阿伟学长
  * @version 1.0.0
  */
@@ -41,7 +43,7 @@ public class ResourcesCacheController {
      * @return 权限列表的JSON串
      */
     @PutMapping("perms")
-    public String reloadUserPerms(@RequestParam("userId") Integer userId) {
+    public String reloadUserPerms(@RequestParam("userId") Long userId) {
         return permissionService.reloadUserPermsCache(userId);
     }
 }

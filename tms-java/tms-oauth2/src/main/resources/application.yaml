@@ -6,6 +6,9 @@ zo:
       - "https://app.apifox.com"
     mgr-id: "tms-manager"
     user-id: "tms-app"
+    # PC 后端登录专用机密客户端（登出撤销令牌 / 刷新令牌 / 账号密码登录）
+    pc-id: ${TMS_PC_CLIENT_ID:tms-pc}
+    pc-secret: ${TMS_PC_CLIENT_SECRET:tms-pc-local-secret}
 
 server:
   port: ${sp.auth}
@@ -54,6 +57,25 @@ spring:
             require-authorization-consent: false
             # 单页应用使用PKCE支持
             require-proof-key: true
+          # PC 后端登录专用机密客户端；不暴露给浏览器
+          pc-client:
+            registration:
+              client-id: ${zo.oauth2.pc-id}
+              client-secret: "{noop}${zo.oauth2.pc-secret}"
+              client-authentication-methods:
+                - "client_secret_post"
+              authorization-grant-types:
+                - "password"
+                - "sms_code"
+                - "refresh_token"
+              scopes:
+                - "openid"
+                - "profile"
+            token:
+              access-token-time-to-live: 10h
+              refresh-token-time-to-live: 24h
+            require-authorization-consent: false
+            require-proof-key: false
           # 用户端配置
           user-client:
             registration:

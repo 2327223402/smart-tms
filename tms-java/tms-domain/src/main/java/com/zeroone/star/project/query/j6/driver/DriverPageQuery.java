@@ -15,6 +15,8 @@ import java.time.LocalDateTime;
  * <p>
  * 描述：司机分页查询对象，字段与参考系统司机管理列表页的筛选项一一对应
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author Serendipity
  * @version 1.0.0

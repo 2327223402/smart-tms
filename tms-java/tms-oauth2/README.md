@@ -11,6 +11,7 @@
 首先通过终端进入到`resources`目录，然后执行证书生成命令。
 
 ```sh
+keytool -genkeypair -alias 01star -keyalg RSA -keypass 123456 -keystore jwt.jks -storepass 123456 -validity 3650
 keytool -importkeystore -srckeystore jwt.jks -destkeystore jwt.jks -deststoretype pkcs12
 ```
 

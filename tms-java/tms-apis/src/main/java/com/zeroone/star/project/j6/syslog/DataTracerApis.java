@@ -12,6 +12,8 @@ import com.zeroone.star.project.vo.j6.syslog.DataTracerVO;
  * <p>
  * 描述：单据操作记录接口定义（系统日志 - 单据操作追踪）
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author Serendipity
  * @version 1.0.0

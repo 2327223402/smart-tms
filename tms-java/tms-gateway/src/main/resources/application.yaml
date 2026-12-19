@@ -91,6 +91,7 @@ zo:
           - "/actuator/**"
           - "/captcha/**"
           - "/auth/oauth2/token"
+          - "/login/enterprise"
           - "/login/auth-login"
           - "/login/refresh-token"
           - "/doc.html"

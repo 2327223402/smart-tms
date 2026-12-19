@@ -22,6 +22,8 @@ import java.time.format.DateTimeFormatter;
  * 注意：该配置是全局生效的，affairs 内所有接口的 LocalDateTime 输出格式统一为
  * {@code yyyy-MM-dd HH:mm:ss}；入参同时兼容 ISO 的 {@code yyyy-MM-ddTHH:mm:ss}。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 会走位的土豆雷
  * @version 1.0.0

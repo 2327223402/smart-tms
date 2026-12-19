@@ -17,6 +17,9 @@ import reactor.core.publisher.Mono;
  * 描述：MCP 客户端请求头配置，在 MCP Gateway 调用下游 MCP Server 时，
  * 自动将当前请求的 Authorization 头透传到工具调用请求中
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
+ * @author 01star
  * @version 1.0.0
  */
 @Configuration

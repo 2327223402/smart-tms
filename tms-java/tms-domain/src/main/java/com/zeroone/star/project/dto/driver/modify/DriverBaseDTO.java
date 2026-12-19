@@ -15,6 +15,8 @@ import java.time.LocalDate;
  * <p>
  * 描述：司机档案基础数据对象，字段与 t_driver 表保持一致
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author Serendipity
  * @version 1.0.0

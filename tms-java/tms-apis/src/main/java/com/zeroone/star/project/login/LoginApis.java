@@ -4,6 +4,7 @@ import com.zeroone.star.project.dto.login.LoginDTO;
 import com.zeroone.star.project.dto.login.Oauth2TokenDTO;
 import com.zeroone.star.project.dto.login.RefreshTokenDTO;
 import com.zeroone.star.project.vo.JsonVO;
+import com.zeroone.star.project.vo.login.LoginEnterpriseVO;
 import com.zeroone.star.project.vo.login.LoginVO;
 import com.zeroone.star.project.vo.login.MenuTreeVO;
 import com.zeroone.star.project.vo.login.PermissionVO;
@@ -14,10 +15,21 @@ import java.util.List;
  * <p>
  * 描述：用户登录接口
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author 阿伟学长
  * @version 1.0.0
  */
 public interface LoginApis {
+    /**
+     * 根据企业名称获取登录页企业信息
+     * @param enterpriseName 企业名称
+     * @return 企业公开展示信息
+     */
+    default JsonVO<LoginEnterpriseVO> getLoginEnterprise(String enterpriseName) {
+        return null;
+    }
+
     /**
      * 授权登录接口
      * 提示：如果使用的授权码模式并且也不需要支持其他授权模式，则不需要实现这个接口

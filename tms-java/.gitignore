@@ -43,3 +43,6 @@ target
 
 # Maven ignore
 .flattened-pom.xml
+
+# AI 模块运行时上传的单据图片
+tms-j6-ai/uploads/

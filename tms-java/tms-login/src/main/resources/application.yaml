@@ -18,3 +18,9 @@ spring:
 feign:
   sentinel:
     enabled: true
+
+zo:
+  oauth2:
+    # PC 后端专用客户端，与 tms-oauth2 的 pc-client 注册保持一致（登出撤销令牌 / 刷新令牌时用于客户端认证）
+    pc-id: ${TMS_PC_CLIENT_ID:tms-pc}
+    pc-secret: ${TMS_PC_CLIENT_SECRET:tms-pc-local-secret}

@@ -8,6 +8,8 @@ import org.jspecify.annotations.Nullable;
  * 描述：业务智能体统一的契约，所有智能体均通过 call 方法对外提供调用入口
  * </p>
  *
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 等待幸福
  * @version 1.0.0

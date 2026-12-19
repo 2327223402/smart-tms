@@ -2,19 +2,24 @@ package com.zeroone.star.login.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
 /**
  * <p>
- * 菜单（仅负责前端导航展示，不承担接口鉴权）
+ * 菜单实体，对应 t_menu 表
  * </p>
  * @author 阿伟
  */
 @Getter
 @Setter
+@ToString
+@TableName("t_menu")
 public class Menu implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -22,13 +27,33 @@ public class Menu implements Serializable {
     /**
      * 菜单编号
      */
-    @TableId(value = "id", type = IdType.AUTO)
-    private Integer id;
+    @TableId(value = "menu_id", type = IdType.INPUT)
+    private Long menuId;
 
     /**
-     * 菜单名
+     * 菜单名称
      */
-    private String name;
+    private String menuName;
+
+    /**
+     * 菜单类型 1目录 2菜单 3按钮
+     */
+    private Integer menuType;
+
+    /**
+     * 平台标记
+     */
+    private Integer platformFlag;
+
+    /**
+     * 父级菜单编号
+     */
+    private Long parentId;
+
+    /**
+     * 排序号
+     */
+    private Integer sort;
 
     /**
      * 路由地址
@@ -41,39 +66,55 @@ public class Menu implements Serializable {
     private String component;
 
     /**
-     * 显示优先级别
+     * 权限标识
      */
-    private Integer priority;
+    private String perms;
 
     /**
-     * 图标
+     * 权限编码
+     */
+    private String permsIdentifier;
+
+    /**
+     * 菜单图标
      */
     private String icon;
 
     /**
-     * 描述
+     * 右键菜单编号
      */
-    private String description;
+    private Long contextMenuId;
 
     /**
-     * 父级菜单编号
+     * 是否外链
      */
-    private Integer parentMenuId;
+    private Integer frameFlag;
 
     /**
-     * 层次级别
+     * 是否缓存
      */
-    private Integer level;
+    private Integer cacheFlag;
 
     /**
-     * 类型 1目录 2菜单 3按钮(仅展示用)
+     * 是否可见
      */
-    private Integer menuType;
+    private Integer visibleFlag;
 
     /**
-     * 是否启用 0 禁用 1 启用
+     * 是否禁用
      */
-    private Integer isEnable;
+    private Integer disabledFlag;
 
+    /**
+     * 是否删除
+     */
+    private Integer deletedFlag;
 
+    private Long createUserId;
+
+    private LocalDateTime createTime;
+
+    private Long updateUserId;
+
+    private LocalDateTime updateTime;
 }

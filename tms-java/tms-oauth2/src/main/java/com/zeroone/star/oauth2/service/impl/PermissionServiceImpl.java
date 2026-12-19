@@ -1,10 +1,8 @@
 package com.zeroone.star.oauth2.service.impl;
 
 import cn.hutool.json.JSONUtil;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zeroone.star.oauth2.entity.Permission;
-import com.zeroone.star.oauth2.entity.Role;
 import com.zeroone.star.oauth2.mapper.PermissionMapper;
 import com.zeroone.star.oauth2.service.IPermissionService;
 import com.zeroone.star.oauth2.service.IUserService;
@@ -51,23 +49,7 @@ public class PermissionServiceImpl extends ServiceImpl<PermissionMapper, Permiss
     IUserService userService;
 
     @Override
-    public List<String> listAllUrl() {
-        QueryWrapper<Permission> wrapper = new QueryWrapper<>();
-        wrapper.select("distinct url");
-        wrapper.isNotNull("url");
-        wrapper.eq("is_enable", 1);
-        return baseMapper.selectList(wrapper).stream()
-                .map(Permission::getUrl)
-                .collect(Collectors.toList());
-    }
-
-    @Override
-    public List<Role> listRoleByPermissionUrl(String url) {
-        return baseMapper.selectByPath(url);
-    }
-
-    @Override
-    public List<PermissionVO> listByUserId(Integer userId) {
+    public List<PermissionVO> listByUserId(Long userId) {
         return baseMapper.selectByUserId(userId).stream().map(permission -> {
             PermissionVO vo = new PermissionVO();
             vo.setCode(permission.getCode());
@@ -78,7 +60,7 @@ public class PermissionServiceImpl extends ServiceImpl<PermissionMapper, Permiss
     }
 
     @Override
-    public String reloadUserPermsCache(Integer userId) {
+    public String reloadUserPermsCache(Long userId) {
         // 用户编号为空时不处理，避免算出错误的缓存key
         if (userId == null) {
             return EMPTY_PERMS_JSON;

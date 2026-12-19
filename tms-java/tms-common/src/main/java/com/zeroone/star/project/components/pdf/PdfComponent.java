@@ -11,6 +11,8 @@ import java.util.Map;
  * <p>
  * 描述：书写一个PDF组件，二次封装x-easy-pdf库的使用
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author 阿伟学长
  * @version 1.0.0
  */

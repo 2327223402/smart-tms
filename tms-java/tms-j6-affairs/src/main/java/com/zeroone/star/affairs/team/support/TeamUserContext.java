@@ -15,6 +15,8 @@ import org.springframework.web.server.ResponseStatusException;
  * 迁移说明：原 team 服务中的同名组件，随车队查询/负责人分配业务一并迁入，
  * 保持企业隔离与错误码行为不变。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author nono
  * @version 1.0.0

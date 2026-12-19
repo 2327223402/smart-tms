@@ -17,6 +17,8 @@ import java.util.Objects;
  * </p>
  * <p>单据类型名称、操作类型名称由服务端按数据字典翻译，业务代码只需要传编码；
  * 写入异常在内部吞掉，绝不影响主业务。</p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author Serendipity
  * @version 1.0.0

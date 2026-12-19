@@ -14,9 +14,11 @@ import java.util.List;
  */
 public interface MenuMapper extends BaseMapper<Menu> {
     /**
-     * 通过角色名列表获取这些角色菜单的并集
-     * @param roleNames 角色名列表
-     * @return 返回菜单列表
+     * 通过角色编码列表和企业编号获取这些角色菜单的并集
+     * @param roleCodes 角色编码列表
+     * @param enterpriseId 企业编号
+     * @return 菜单列表
      */
-    List<Menu> selectByRoleNames(@Param("roleNames") List<String> roleNames);
+    List<Menu> selectByRoleCodes(@Param("roleCodes") List<String> roleCodes,
+                                 @Param("enterpriseId") Long enterpriseId);
 }

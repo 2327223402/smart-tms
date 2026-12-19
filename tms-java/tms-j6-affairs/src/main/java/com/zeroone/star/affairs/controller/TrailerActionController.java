@@ -35,6 +35,8 @@ import java.util.Objects;
  * <p>
  * 描述：挂车审核、负责人与经营方式维护接口
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author Eureka
  * @version 1.0.0

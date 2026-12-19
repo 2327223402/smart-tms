@@ -108,6 +108,7 @@ spring:
     redis:
       host: 192.168.220.128
       port: 6379
+      password: 01star
     #mongodb配置
     mongodb:
       #格式: mongodb://账号:密码@主机地址:端口/数据库名称

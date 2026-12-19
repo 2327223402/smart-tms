@@ -19,6 +19,8 @@ import java.util.List;
  * 迁移说明：由 team 服务原样迁入 tms-j6-affairs，参数校验、企业范围校验、
  * 行锁校验和更新时间写入的行为保持不变。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author nono
  * @version 1.0.0

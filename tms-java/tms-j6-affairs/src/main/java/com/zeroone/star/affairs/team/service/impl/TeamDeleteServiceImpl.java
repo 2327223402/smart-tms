@@ -31,6 +31,8 @@ import java.util.List;
  * 迁移说明：由 team 服务迁入 tms-j6-affairs。原实现中的 TeamMapper
  * 与 affairs 已有的 FleetMapper 重复，这里统一改用 FleetMapper。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 响宾
  * @version 1.0.0

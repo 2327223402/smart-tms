@@ -14,6 +14,8 @@ import java.time.LocalDateTime;
  * <p>
  * 车队表 DO，对应数据表 t_fleet
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author yī / 糖鱼条. / 😎😂 / 等待幸福
  * @version 1.0.0
  */

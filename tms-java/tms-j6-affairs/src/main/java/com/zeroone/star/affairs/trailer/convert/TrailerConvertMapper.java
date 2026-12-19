@@ -29,6 +29,8 @@ import org.mapstruct.ReportingPolicy;
  * {@code registerTime}/{@code issueTime}（注册/发证日期）</li>
  * </ul>
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author Eureka
  * @version 1.0.0

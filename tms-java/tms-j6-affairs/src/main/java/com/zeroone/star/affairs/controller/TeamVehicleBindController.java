@@ -37,6 +37,8 @@ import org.springframework.web.bind.annotation.RestController;
  * 迁移说明：业务实现来自 team 服务的车队车辆绑定逻辑，接口路径保持
  * {@code /team/bind/vehicle/*} 与 {@code /team/modify/remove-teams} 不变。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 😳☁️ / 响宾
  * @version 1.0.0

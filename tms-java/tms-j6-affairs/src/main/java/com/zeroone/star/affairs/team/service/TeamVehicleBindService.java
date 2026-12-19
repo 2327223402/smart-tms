@@ -13,6 +13,8 @@ import com.zeroone.star.project.vo.j6.team.bind.vehicle.TeamVehicleVO;
  * 负责车队车辆列表查询、批量添加车辆关系和批量移除车辆关系。
  * Controller 负责接口参数接收，具体校验和数据库操作由该服务完成。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 响宾
  * @version 1.0.0

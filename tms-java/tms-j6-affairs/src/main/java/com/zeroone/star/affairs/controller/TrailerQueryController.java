@@ -36,6 +36,8 @@ import java.util.List;
  * <p>
  * 描述：挂车查询接口
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 岛
  * @version 1.0.0

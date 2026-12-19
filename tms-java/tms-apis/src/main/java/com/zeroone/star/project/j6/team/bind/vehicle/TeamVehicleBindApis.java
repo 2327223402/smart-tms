@@ -31,6 +31,8 @@ import org.springframework.web.bind.annotation.RequestBody;
  * <li>移除只删除 {@code item_type = 2} 的车辆关系。</li>
  * </ul>
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 响宾
  * @version 1.0.0

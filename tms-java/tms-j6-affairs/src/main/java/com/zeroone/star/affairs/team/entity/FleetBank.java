@@ -14,6 +14,8 @@ import java.time.LocalDateTime;
  * <p>
  * 车队银行账号 DO，对应数据表 t_fleet_bank
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author 糖鱼条.
  * @version 1.0.0
  */

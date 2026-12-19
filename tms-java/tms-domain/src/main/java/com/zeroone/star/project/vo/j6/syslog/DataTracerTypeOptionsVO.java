@@ -11,6 +11,8 @@ import java.util.List;
  * <p>
  * 描述：单据操作记录的可选值集合（单据类型 / 操作类型 / 操作人类型）
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author Serendipity
  * @version 1.0.0

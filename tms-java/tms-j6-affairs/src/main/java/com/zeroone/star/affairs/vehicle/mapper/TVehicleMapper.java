@@ -17,6 +17,8 @@ import java.util.List;
  * （司机、企业、车辆类型、挂车）由 XML 中的同名语句实现，
  * SQL 与原 vehicle 服务完全一致。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author Guuuy
  * @since 2026-11-16

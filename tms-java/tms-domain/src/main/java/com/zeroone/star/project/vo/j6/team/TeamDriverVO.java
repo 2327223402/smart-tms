@@ -13,6 +13,8 @@ import java.time.LocalDateTime;
  * 描述：车队司机列表展示对象
  * </p>
  * <p>说明：由 t_fleet_item(item_type=1) 关联 t_driver 查询得到，除司机字段外附带关联主键 fleetItemId。</p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author 等待幸福
  * @version 1.0.0
  */

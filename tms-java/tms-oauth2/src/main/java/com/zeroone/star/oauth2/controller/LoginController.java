@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.GetMapping;
  * <p>
  * 描述：自定义登录页控制器
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author 阿伟学长
  * @version 1.0.0
  */

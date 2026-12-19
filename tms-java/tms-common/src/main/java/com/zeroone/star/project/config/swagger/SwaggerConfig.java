@@ -3,6 +3,7 @@ package com.zeroone.star.project.config.swagger;
 import cn.hutool.core.util.RandomUtil;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.info.License;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
@@ -19,6 +20,8 @@ import java.util.Map;
  * <p>
  * 描述：Swagger配置
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author 阿伟学长
  * @version 1.0.0
  */
@@ -78,6 +81,11 @@ public class SwaggerConfig {
                 .title("车务管理接口文档")
                 .description("车务管理系统前后端交互接口说明")
                 .version("1.0.0")
+                .termsOfService("https://space.bilibili.com/1653229811/?spm_id_from=333.999.0.0")
+                .contact(new Contact()
+                        .name("零壹星球")
+                        .url("https://space.bilibili.com/1653229811/?spm_id_from=333.999.0.0")
+                        .email("01xq@mail.com"))
                 .license(new License()
                         .name("Apache 2.0")
                         .url("https://www.apache.org/licenses/LICENSE-2.0.html"));

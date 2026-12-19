@@ -11,6 +11,8 @@ import org.springframework.stereotype.Component;
  * 描述：通用问答智能体，不挂载任何工具，负责问候、闲聊与通用问答，
  * 同时作为路由失败时的降级应答方
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 等待幸福
  * @version 1.0.0

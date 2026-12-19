@@ -10,6 +10,8 @@ import java.util.List;
  * <p>
  * 描述：数据字典查询 Mapper（只读 t_dict_key / t_dict_value）
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author Serendipity
  * @version 1.0.0

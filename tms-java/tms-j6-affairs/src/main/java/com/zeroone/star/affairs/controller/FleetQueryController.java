@@ -34,6 +34,8 @@ import org.springframework.web.server.ResponseStatusException;
  * 迁移说明：由 team 服务迁入，接口路径、参数校验、企业隔离与错误状态
  * （400/401/403/404）保持与原实现一致。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author nono
  * @version 1.0.0

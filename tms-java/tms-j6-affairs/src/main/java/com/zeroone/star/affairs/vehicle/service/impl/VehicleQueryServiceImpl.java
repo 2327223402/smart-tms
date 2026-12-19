@@ -26,6 +26,8 @@ import java.util.List;
  * 迁移说明：查询条件、分页方式与导出字段拼装逻辑与原 vehicle 服务保持一致；
  * 原类名注入（{@code vehicleQueryServiceImpl}）保持不变，避免控制器引用失效。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author Guuuy
  * @version 1.0.0

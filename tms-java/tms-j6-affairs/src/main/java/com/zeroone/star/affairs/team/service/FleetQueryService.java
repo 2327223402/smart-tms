@@ -22,6 +22,8 @@ import java.util.List;
  * 迁移说明：由 team 服务原样迁入 tms-j6-affairs，查询条件、企业隔离、
  * 脱敏规则与排序方式保持一致。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author nono
  * @version 1.0.0

@@ -38,6 +38,8 @@ import java.util.stream.Collectors;
  * 与 affairs 已有的 FleetMapper（同为 {@code t_fleet} 的 BaseMapper）重复，
  * 这里统一改用 FleetMapper，数据访问行为不变。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 响宾
  * @version 1.0.0

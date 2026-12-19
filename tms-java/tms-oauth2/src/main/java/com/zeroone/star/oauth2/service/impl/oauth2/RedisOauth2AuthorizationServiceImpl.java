@@ -23,6 +23,8 @@ import java.util.stream.Stream;
  * <p>
  * 描述：用于将授权信息存储到Redis中
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author 阿伟学长
  * @version 1.0.0
  */
@@ -40,9 +42,9 @@ public class RedisOauth2AuthorizationServiceImpl implements OAuth2AuthorizationS
      */
     private final RedisSerializer<String> stringSerializer = new StringRedisSerializer();
     /**
-     * 缓存的TTL（10小时）
+     * 无有效期的授权记录默认保留 24 小时，覆盖刷新令牌周期。
      */
-    private static final Duration TTL = Duration.ofHours(10);
+    private static final Duration DEFAULT_AUTHORIZATION_TTL = Duration.ofHours(24);
 
     /**
      * 构造函数，传入RedisTemplate对象
@@ -60,8 +62,23 @@ public class RedisOauth2AuthorizationServiceImpl implements OAuth2AuthorizationS
                 .map(expiresAt -> Duration.between(Instant.now(), expiresAt))
                 // 如果过期了（负数或零），给一个极小值（1秒），让它在Redis里立即失效
                 .map(duration -> duration.isNegative() ? Duration.ofSeconds(1) : duration)
-                // 如果没有过期时间，使用全局默认保底时间 (10h)
-                .orElse(TTL);
+                // 如果没有过期时间，使用全局默认保底时间 (24h)
+                .orElse(DEFAULT_AUTHORIZATION_TTL);
+    }
+
+    /**
+     * 授权主记录必须覆盖其中有效期最长的令牌，否则刷新令牌尚未过期时主记录已被删除。
+     */
+    private Duration calculateAuthorizationTtl(OAuth2Authorization authorization) {
+        return Stream.of(
+                        Optional.ofNullable(authorization.getAccessToken()).map(t -> t.getToken().getExpiresAt()),
+                        Optional.ofNullable(authorization.getRefreshToken()).map(t -> t.getToken().getExpiresAt()),
+                        Optional.ofNullable(authorization.getToken(OidcIdToken.class)).map(t -> t.getToken().getExpiresAt()))
+                .flatMap(Optional::stream)
+                .max(Instant::compareTo)
+                .map(expiresAt -> Duration.between(Instant.now(), expiresAt))
+                .filter(duration -> !duration.isNegative())
+                .orElse(DEFAULT_AUTHORIZATION_TTL);
     }
 
     /**
@@ -152,7 +169,8 @@ public class RedisOauth2AuthorizationServiceImpl implements OAuth2AuthorizationS
         String idKey = buildKey("id", authorization.getId());
         byte[] keyBytes = stringSerializer.serialize(idKey);
         byte[] valueBytes = valueSerializer.serialize(authorization);
-        Boolean result = redisTemplate.execute((RedisCallback<Boolean>) connection -> connection.stringCommands().setEx(keyBytes, TTL.toSeconds(), valueBytes));
+        Duration authorizationTtl = calculateAuthorizationTtl(authorization);
+        Boolean result = redisTemplate.execute((RedisCallback<Boolean>) connection -> connection.stringCommands().setEx(keyBytes, authorizationTtl.toSeconds(), valueBytes));
         if (!result) {
             return;
         }

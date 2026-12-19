@@ -21,6 +21,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * </p>
  * <p>单据类型、操作类型、操作人类型的名称全部在线从 t_dict_key / t_dict_value 读取，
  * 代码中不硬编码任何中文名称，字典维护后无需发版；缓存 5 分钟，字典变更最迟 5 分钟后生效。</p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author Serendipity
  * @version 1.0.0

@@ -14,6 +14,8 @@ import org.mapstruct.ReportingPolicy;
  * 迁移说明：原 vehicle 服务中的 msMapper，迁入后按职责放入 convert 包并规范化命名，
  * 映射规则（忽略未覆盖字段）保持不变。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author Guuuy
  * @version 1.0.0

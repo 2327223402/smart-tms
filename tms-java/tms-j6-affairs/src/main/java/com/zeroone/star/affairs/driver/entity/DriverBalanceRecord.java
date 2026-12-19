@@ -15,6 +15,8 @@ import java.time.LocalDateTime;
  * <p>
  * 司机余额变动记录 DO，对应数据表 t_driver_balance_record
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author 小锐姨
  * @version 1.0.0
  */

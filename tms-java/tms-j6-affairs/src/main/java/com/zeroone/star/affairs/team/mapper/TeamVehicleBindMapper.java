@@ -23,6 +23,8 @@ import java.util.List;
  * 迁移说明：车辆校验结果复用 affairs 模块已有的 {@link TVehicle} 实体，
  * 不再保留原 team 模块中只包含少量字段的 VehicleDO，避免同一张表出现两个映射类。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author 响宾
  * @version 1.0.0

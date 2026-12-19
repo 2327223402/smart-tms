@@ -3,6 +3,7 @@ package com.zeroone.star.login.service.impl;
 import com.zeroone.star.login.service.OauthService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.util.MultiValueMap;
 
 import java.util.Map;
 
@@ -10,6 +11,8 @@ import java.util.Map;
  * <p>
  * 描述：授权服务降级实现
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author 阿伟学长
  * @version 1.0.0
  */
@@ -31,12 +34,12 @@ public class OauthServiceImpl implements OauthService {
     }
 
     @Override
-    public Map<String, Object> postAccessToken(Map<String, String> parameters) {
+    public Map<String, Object> postAccessToken(MultiValueMap<String, String> parameters) {
         return commonError();
     }
 
     @Override
-    public Map<String, Object> revokeToken(Map<String, String> parameters) {
+    public Map<String, Object> revokeToken(MultiValueMap<String, String> parameters) {
         return commonError();
     }
 

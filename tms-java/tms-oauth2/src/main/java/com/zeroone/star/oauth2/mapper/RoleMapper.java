@@ -17,5 +17,5 @@ public interface RoleMapper extends BaseMapper<Role> {
      * @param userId 用户编号
      * @return 角色列表
      */
-    List<Role> selectByUserId(int userId);
+    List<Role> selectByUserId(Long userId);
 }

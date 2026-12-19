@@ -14,6 +14,8 @@ import java.time.LocalDateTime;
  * <p>
  * 司机企业关联表 DO，对应数据表 t_driver_enterprise
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  * @author Serendipity
  * @version 1.0.0
  */

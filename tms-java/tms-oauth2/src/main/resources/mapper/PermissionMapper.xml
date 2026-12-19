@@ -1,23 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.zeroone.star.oauth2.mapper.PermissionMapper">
-    <select id="selectByPath" resultType="com.zeroone.star.oauth2.entity.Role">
-      select id,keyword from role where id in (
-        select rp.role_id from role_permission rp
-        inner join permission p on p.id = rp.permission_id
-        where p.url = #{url} and p.is_enable = 1
-      )
-    </select>
-    <!-- 按钮文案统一以菜单表为准，permission.name 只作权限自身的描述，故 name 取关联菜单行的名称 -->
-    <!-- permission.menu_id 指向的是按钮行自身（menu_type=3），而菜单树只下发目录和菜单（menu_type IN (1,2)），
-         故这里取按钮的父级菜单编号，前端才能把权限点挂到对应页面上 -->
-    <!-- 这里用 INNER JOIN 而不是 LEFT JOIN：未挂载菜单的权限码（前端写死的按钮，不需要后端控制显隐）
-         以及归属菜单已被禁用的权限码都不下发 -->
+    <!-- 按钮权限直接以 t_menu 的功能点记录为准，归属菜单取功能点的 parent_id。 -->
     <select id="selectByUserId" resultType="com.zeroone.star.oauth2.entity.Permission">
-      SELECT DISTINCT p.id,p.code,m.`name`,m.parent_menu_id AS menuId FROM permission p
-      INNER JOIN role_permission rp ON rp.permission_id = p.id
-      INNER JOIN user_role ur ON ur.role_id = rp.role_id
-      INNER JOIN menu m ON m.id = p.menu_id AND m.is_enable = 1
-      WHERE ur.user_id = #{userId} AND p.is_enable = 1
+      SELECT DISTINCT m.menu_id AS id,
+                      m.perms_identifier AS code,
+                      m.menu_name AS `name`,
+                      m.parent_id AS menuId
+      FROM t_menu m
+      WHERE m.menu_type = 3
+        AND m.disabled_flag = 0
+        AND m.deleted_flag = 0
+        AND m.perms_identifier IS NOT NULL
+        AND m.perms_identifier &lt;&gt; ''
+        AND (
+          EXISTS (
+            SELECT 1
+            FROM t_role_menu rm
+            INNER JOIN t_role_employee re ON re.role_id = rm.role_id
+            INNER JOIN t_role r ON r.role_id = re.role_id
+            INNER JOIN t_employee e
+                    ON e.employee_id = re.employee_id
+                   AND e.enterprise_id = r.enterprise_id
+            WHERE rm.menu_id = m.menu_id
+              AND re.employee_id = #{userId}
+              AND e.deleted_flag = 0
+              AND e.leave_flag = 0
+          )
+          OR EXISTS (
+            SELECT 1
+            FROM t_employee e
+            INNER JOIN t_role r ON r.enterprise_id = e.enterprise_id
+            INNER JOIN t_role_menu rm ON rm.role_id = r.role_id
+            WHERE e.employee_id = #{userId}
+              AND e.administrator_flag = 1
+              AND e.deleted_flag = 0
+              AND e.leave_flag = 0
+              AND rm.menu_id = m.menu_id
+          )
+        )
+      ORDER BY m.menu_id
     </select>
 </mapper>

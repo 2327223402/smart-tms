@@ -42,6 +42,8 @@ import java.time.format.DateTimeFormatter;
  * {@code /vehicle/page/query}、{@code /vehicle/detail/{id}}、
  * {@code /vehicle/page/export} 与返回结构保持不变。
  * </p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author Guuuy
  * @version 1.0.0

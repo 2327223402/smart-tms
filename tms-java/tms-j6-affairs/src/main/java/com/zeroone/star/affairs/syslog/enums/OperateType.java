@@ -5,6 +5,8 @@ package com.zeroone.star.affairs.syslog.enums;
  * 描述：操作类型（编码与数据字典 dataTracerOperateType 的 value_code 一一对应）
  * </p>
  * <p>名称由数据字典维护，代码中不出现中文名称，新增操作类型只需在字典中追加字典项。</p>
+ * <p>版权：&copy;01星球</p>
+ * <p>地址：01星球总部</p>
  *
  * @author Serendipity
  * @version 1.0.0
