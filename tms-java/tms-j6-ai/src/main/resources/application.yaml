@@ -55,7 +55,7 @@ spring:
 # ==================== RAG 知识库问答 + 单据 OCR 识别 ====================
 tms:
   ai:
-    # DashScope 原生接口配置（RAG 向量化 / 问答生成 / 多模态 OCR）
+    # DashScope 原生接口配置（单据 OCR 与结构化抽取；RAG 的向量化与问答生成走 Spring AI）
     dashscope:
       base-url: https://dashscope.aliyuncs.com
       api-key: ${AI_DASHSCOPE_API_KEY:${DASHSCOPE_API_KEY:}}

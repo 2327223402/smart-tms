@@ -14,14 +14,13 @@ import org.springframework.web.client.RestClientResponseException;
 
 import java.util.ArrayList;
 import java.util.Base64;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
  * <p>
- * 描述：DashScope（阿里云百炼）客户端，封装 RAG 所需的文本向量化、问答生成与多模态 OCR 三类能力
+ * 描述：DashScope（阿里云百炼）客户端，封装单据 OCR 与结构化抽取所需的原生接口能力
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
@@ -32,11 +31,6 @@ import java.util.Map;
 @Slf4j
 @Component
 public class DashScopeClient {
-
-    /**
-     * 单次向量化请求的最大文本条数（DashScope 批量上限为 10）
-     */
-    private static final int EMBED_BATCH_SIZE = 10;
 
     private final TmsAiProperties properties;
     private final ObjectMapper objectMapper;
@@ -55,60 +49,7 @@ public class DashScopeClient {
     }
 
     /**
-     * 文本向量化，自动分批调用并保持返回顺序与入参一致
-     *
-     * @param texts    待向量化文本
-     * @param textType DashScope 文本类型：document（入库文档）/ query（检索问题）
-     * @return 与 texts 顺序一致的向量列表
-     */
-    public List<float[]> embed(List<String> texts, String textType) {
-        if (texts == null || texts.isEmpty()) {
-            return List.of();
-        }
-        List<float[]> vectors = new ArrayList<>(texts.size());
-        for (int i = 0; i < texts.size(); i += EMBED_BATCH_SIZE) {
-            List<String> batch = texts.subList(i, Math.min(i + EMBED_BATCH_SIZE, texts.size()));
-            vectors.addAll(embedBatch(batch, textType));
-        }
-        return vectors;
-    }
-
-    private List<float[]> embedBatch(List<String> texts, String textType) {
-        TmsAiProperties.DashScope ds = properties.getDashscope();
-        Map<String, Object> body = new LinkedHashMap<>();
-        body.put("model", ds.getEmbeddingModel());
-        body.put("input", Map.of("texts", texts));
-        Map<String, Object> params = new LinkedHashMap<>();
-        params.put("dimension", ds.getEmbeddingDimension());
-        params.put("text_type", textType);
-        body.put("parameters", params);
-
-        JsonNode resp = post("/api/v1/services/embeddings/text-embedding/text-embedding", body);
-        String code = resp.path("code").asText("");
-        if (StringUtils.hasText(code)) {
-            throw new IllegalStateException("DashScope 向量化失败：" + resp.path("message").asText());
-        }
-        List<JsonNode> nodes = new ArrayList<>();
-        resp.path("output").path("embeddings").forEach(nodes::add);
-        nodes.sort(Comparator.comparingInt(n -> n.path("text_index").asInt(0)));
-
-        List<float[]> vectors = new ArrayList<>(nodes.size());
-        for (JsonNode node : nodes) {
-            JsonNode arr = node.path("embedding");
-            float[] vector = new float[arr.size()];
-            for (int i = 0; i < vector.length; i++) {
-                vector[i] = (float) arr.get(i).asDouble();
-            }
-            vectors.add(vector);
-        }
-        if (vectors.size() != texts.size()) {
-            throw new IllegalStateException("DashScope 向量化返回条数不一致：期望 " + texts.size() + "，实际 " + vectors.size());
-        }
-        return vectors;
-    }
-
-    /**
-     * 通用对话生成（OpenAI 兼容模式）
+     * 通用对话生成（OpenAI 兼容模式），用于 OCR 结果的结构化字段抽取
      *
      * @param systemPrompt 系统提示词
      * @param userPrompt   用户提示词

@@ -1,7 +1,7 @@
 package com.zeroone.star.ai.rag.service;
 
 import com.zeroone.star.ai.config.TmsAiProperties;
-import com.zeroone.star.ai.rag.client.DashScopeClient;
+import com.zeroone.star.ai.rag.client.RagModelClient;
 import com.zeroone.star.ai.rag.client.DashVectorClient;
 import com.zeroone.star.ai.rag.client.VectorHit;
 import com.zeroone.star.ai.rag.model.RagAnswerVO;
@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  * <p>
- * 描述：RAG 问答服务：问题向量化 → DashVector 相似度检索 → 拼接参考资料 → 大模型生成带引用的回答
+ * 描述：RAG 问答服务：Spring AI 问题向量化 → DashVector 相似度检索 → 拼接参考资料 → Spring AI 生成带引用的回答
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
@@ -39,14 +39,14 @@ public class RagQaService {
     private static final String EMPTY_ANSWER = "知识库中暂未检索到与该问题相关的内容，暂时无法回答，请尝试换个问法或先重建知识库索引。";
 
     private final TmsAiProperties properties;
-    private final DashScopeClient dashScopeClient;
+    private final RagModelClient ragModelClient;
     private final DashVectorClient dashVectorClient;
 
     public RagQaService(TmsAiProperties properties,
-                        DashScopeClient dashScopeClient,
+                        RagModelClient ragModelClient,
                         DashVectorClient dashVectorClient) {
         this.properties = properties;
-        this.dashScopeClient = dashScopeClient;
+        this.ragModelClient = ragModelClient;
         this.dashVectorClient = dashVectorClient;
     }
 
@@ -64,7 +64,7 @@ public class RagQaService {
         int k = (topK == null || topK <= 0) ? properties.getRag().getTopK() : Math.min(topK, 10);
 
         // 1. 问题向量化（text_type=query）
-        List<float[]> queryVectors = dashScopeClient.embed(List.of(question.trim()), "query");
+        List<float[]> queryVectors = ragModelClient.embed(List.of(question.trim()), "query");
         // 2. DashVector 相似度检索
         List<VectorHit> hits = dashVectorClient.query(queryVectors.get(0), k);
 
@@ -89,7 +89,7 @@ public class RagQaService {
 
         // 4. 调用大模型基于参考资料生成回答
         String userPrompt = "参考资料：\n" + context + "用户问题：" + question.trim();
-        String answer = dashScopeClient.chat(SYSTEM_PROMPT, userPrompt);
+        String answer = ragModelClient.chat(SYSTEM_PROMPT, userPrompt);
         log.info("RAG 问答完成：问题=「{}」，召回 {} 条参考资料", question.trim(), references.size());
         return new RagAnswerVO(answer, references);
     }

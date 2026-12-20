@@ -2,7 +2,7 @@ package com.zeroone.star.ai.rag.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zeroone.star.ai.config.TmsAiProperties;
-import com.zeroone.star.ai.rag.client.DashScopeClient;
+import com.zeroone.star.ai.rag.client.RagModelClient;
 import com.zeroone.star.ai.rag.client.DashVectorClient;
 import com.zeroone.star.ai.rag.model.KnowledgeDoc;
 import com.zeroone.star.ai.rag.model.RagIndexMeta;
@@ -21,7 +21,7 @@ import java.util.Map;
 
 /**
  * <p>
- * 描述：知识库索引服务，负责「文档解析 → 切片 → 向量化 → DashVector 入库」的完整重建流程
+ * 描述：知识库索引服务，负责「文档解析 → 切片 → Spring AI 向量化 → DashVector 入库」的完整重建流程
  * </p>
  * <p>版权：&copy;01星球</p>
  * <p>地址：01星球总部</p>
@@ -37,7 +37,7 @@ public class RagIndexService {
     private static final String META_FILE_NAME = "rag-index-meta.json";
 
     private final TmsAiProperties properties;
-    private final DashScopeClient dashScopeClient;
+    private final RagModelClient ragModelClient;
     private final DashVectorClient dashVectorClient;
     private final KnowledgeLoader knowledgeLoader;
     private final TextChunker textChunker;
@@ -49,13 +49,13 @@ public class RagIndexService {
     private volatile RagIndexMeta meta;
 
     public RagIndexService(TmsAiProperties properties,
-                           DashScopeClient dashScopeClient,
+                           RagModelClient ragModelClient,
                            DashVectorClient dashVectorClient,
                            KnowledgeLoader knowledgeLoader,
                            TextChunker textChunker,
                            ObjectMapper objectMapper) {
         this.properties = properties;
-        this.dashScopeClient = dashScopeClient;
+        this.ragModelClient = ragModelClient;
         this.dashVectorClient = dashVectorClient;
         this.knowledgeLoader = knowledgeLoader;
         this.textChunker = textChunker;
@@ -92,7 +92,7 @@ public class RagIndexService {
 
         // 一次性批量向量化全部切片
         List<String> texts = chunks.stream().map(Chunk::content).toList();
-        List<float[]> vectors = dashScopeClient.embed(texts, "document");
+        List<float[]> vectors = ragModelClient.embed(texts, "document");
 
         // 重建 Collection 并写入向量
         long readyCost = dashVectorClient.recreateCollection();
